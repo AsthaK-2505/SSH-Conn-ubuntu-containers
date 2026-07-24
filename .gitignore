@@ -1,0 +1,6 @@
+# Never commit the private key used for container-to-container SSH auth
+ssh_key
+
+# OS/editor clutter
+.DS_Store
+*.swp

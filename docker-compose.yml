@@ -1,0 +1,24 @@
+services:
+  container1:
+    build:
+      context: .
+      dockerfile: container1.Dockerfile
+    container_name: container1
+    hostname: container1
+    networks:
+      - ssh-net
+
+  container2:
+    build:
+      context: .
+      dockerfile: container2.Dockerfile
+    container_name: container2
+    hostname: container2
+    networks:
+      - ssh-net
+    depends_on:
+      - container1
+
+networks:
+  ssh-net:
+    driver: bridge
